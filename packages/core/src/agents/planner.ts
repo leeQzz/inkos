@@ -13,6 +13,7 @@ import {
 } from "../models/input-governance.js";
 import { loadPlanningSeedMaterials } from "../utils/planning-materials.js";
 import { ChapterMemoToolSchema } from "./planner-tool.js";
+import { renderDramaticChapterPlan } from "../utils/dramatic-plan.js";
 import {
   buildPlannerUserMessage,
   getPlannerMemoSystemPrompt,
@@ -155,7 +156,15 @@ export class PlannerAgent extends BaseAgent {
     return ChapterMemoSchema.parse({
       chapter: input.chapterNumber,
       goal: result.goal,
-      body: result.body,
+      body: renderDramaticChapterPlan({
+        rhythm: result.rhythm,
+        readerQuestion: result.readerQuestion,
+        emotionalMovement: result.emotionalMovement,
+        dialogue: result.dialogue,
+        endState: result.endState,
+        scenes: result.scenes,
+        notes: result.body,
+      }, language),
       threadRefs: result.threadRefs,
     });
   }

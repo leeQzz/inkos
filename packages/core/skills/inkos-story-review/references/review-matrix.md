@@ -28,5 +28,6 @@ For every blocking issue, include evidence, impact, and a repair direction. Sepa
 - Track reader promises through concrete evidence and consequences. Curiosity can deepen, pause, or pay off, but unresolved expectation must not accumulate without visible progress.
 - Treat the supplied hook status as authority. Quote real hook ids and concrete chapter evidence; do not invent urgency from chapter age or silently promote a seed.
 - Compare viewpoint, character knowledge, motive, and voice against the governed context. Distinguish unchanged circumstances from an emotionally flat arc.
+- A passage feels generated when it could fit any speaker, replaces a scene with a synopsis, names an emotion the scene already showed, or gives every character the same fluent lecture. Repair that by restoring a specific witness, want, and cost. Do not treat synonym swaps or deleted transitions as a fix.
 
 Route the repair scope explicitly: `local` for sentence or narrow paragraph work, `structural` for scene, causality, timeline, viewpoint, character logic, or missing payoff, and `unknown` only when the evidence does not support either.

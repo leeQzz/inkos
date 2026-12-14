@@ -8,13 +8,13 @@ Ground the world in a few unbreakable rules and a sensory texture that can enter
 
 ## Volumes and promises
 
-Plan at volume scale. Each volume has a distinct dramatic purpose, emotional movement, observable end state, supporting results, and an irreversible change. Connect short-range arc promises to the full-book line, and give load-bearing mysteries or promises a plausible payoff region without scripting every chapter in advance.
+Plan at volume scale. Each volume has a distinct dramatic purpose, emotional movement, observable end state, supporting results, and an irreversible change. Say where pressure accumulates, where a promise pays off, and where the book stays with the cost. Adjacent volumes should not repeat the same emotional job. Connect short-range arc promises to the full-book line, and give load-bearing mysteries or promises a plausible payoff region without scripting every chapter in advance.
 
 Translate user-requested proportions between story lines into visible distribution across volumes and short dramatic cycles. Do not satisfy a proportion by restating a percentage.
 
 ## Characters
 
-Build characters from motive, constraint, history, relationship, contradiction, and cost. The protagonist arc needs a concrete starting condition, an internal and external destination, and an irreversible price. Supporting characters need independent reasons to cooperate, resist, misread, or leave.
+Build characters from motive, constraint, history, relationship, contradiction, and cost. The protagonist arc needs a concrete starting condition, an internal and external destination, and an irreversible price. Supporting characters need independent reasons to cooperate, resist, misread, or leave. Give each recurring speaker a voice the prose can execute: how long they talk, what they notice first, what they will not say, and what they do instead of admitting it. Those voices must differ when the people share a scene.
 
 ## Initial hooks
 

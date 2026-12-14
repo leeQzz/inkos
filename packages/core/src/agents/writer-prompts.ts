@@ -18,6 +18,7 @@ export function buildWriterSystemPrompt(
     ? [
         `Write one chapter for the active ${book.genre} Work on ${book.platform} using the activated professional Skills.`,
         governedContract("en"),
+        proseContract("en"),
         lengthContract(resolvedLength, "en"),
         narrativePersonContract(bookRules, "en"),
         protagonistContract(bookRules, "en"),
@@ -27,6 +28,7 @@ export function buildWriterSystemPrompt(
     : [
         `按已激活的专业 Skill 为当前${book.genre}作品写一章。平台：${book.platform}。`,
         governedContract("zh"),
+        proseContract("zh"),
         lengthContract(resolvedLength, "zh"),
         narrativePersonContract(bookRules, "zh"),
         protagonistContract(bookRules, "zh"),
@@ -42,6 +44,12 @@ function governedContract(language: "zh" | "en"): string {
 The current user instruction and chapter memo govern this chapter. Established facts, explicit prohibitions, selected context, and real hook ids remain binding. The outline is a fallback only when it does not conflict with higher authority. Satisfy every populated memo requirement in the prose; do not duplicate or rename an existing narrative promise.`
     : `## 权威顺序
 当前用户指令和 chapter memo 决定本章任务；既成事实、显式禁令、已选上下文和真实 hook id 必须保留。卷纲仅在无冲突时作为兜底。memo 已填写的每项要求都要在正文落地，不要为同一承诺重复开 hook，也不要改名既有叙事承诺。`;
+}
+
+function proseContract(language: "zh" | "en"): string {
+  return language === "en"
+    ? `## Prose\nDramatize every scene in the chapter memo: an attempt, resistance, a turn, and a consequence that remains true. Do not submit a synopsis of those scenes. Dialogue carries what each person wants, avoids, and would actually say. Feeling shows up as attention, action, and refusal. Land the memo's end-state before the chapter stops.`
+    : `## 正文\n把章节 memo 里的每个场景写成当场发生的行动：有人要做成一件事，遇到阻力，发生转折，并留下事后仍然成立的后果。不要改成交一份剧情梗概。对话要带着说话人各自的目的、回避和口吻。情绪通过注意力、动作和说不出口的话呈现。章末落到 memo 写明的既成变化。`;
 }
 
 function lengthContract(spec: LengthSpec, language: "zh" | "en"): string {

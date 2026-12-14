@@ -336,8 +336,8 @@ ${reviseFrom.userFeedback || "（无）"}
       // outline. Keep their original authority through this writing stage.
       {role:"system",content:input.systemPrompt},
       {role:"system",content:input.language==="en"
-        ? "Create concise character cards for the named people who shape the opening conflict. Ground each card in the supplied story. Give present motive, knowledge, relationship pressure and limits in about 80–120 words; avoid repeating the plot or expanding unnamed occupational groups into full biographies."
-        : "为影响开篇冲突的具名人物写简明角色卡。每人约150—250字，写清当下动机、已知信息、关系压力与能力边界，依据已给定故事，不重复整篇情节，不把无名岗位群体扩写成完整传记。"},
+        ? "Create concise character cards for the named people who shape the opening conflict. Ground each card in the supplied story. Give present motive, knowledge, relationship pressure, limits, and a speakable voice: how long they talk, what they will not admit, and one line they would actually say. About 80–120 words. Do not repeat the plot or expand unnamed occupational groups into full biographies. People who share a scene must not sound alike."
+        : "为影响开篇冲突的具名人物写简明角色卡。每人约150—250字，写清当下动机、已知信息、关系压力、能力边界，以及说得出口的口吻：话通常有多长、哪句话不肯承认、一句他们真会说的话。依据已给定故事，不重复整篇情节，不把无名岗位群体扩写成完整传记。会同时出现的人不能是同一种说法。"},
       {role:"user",content:castContext},
     ],{name:"submit_foundation_cast_documents",label:"Submit opening character cards",description:"Submit each character card as text in its named field.",parameters:foundationCastDocumentsToolSchema(cast.roles)},
     {maxTokens:Math.min(8192,this.ctx.client.defaults.maxTokens)});
