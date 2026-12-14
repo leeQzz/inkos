@@ -284,12 +284,15 @@ export class ReviserAgent extends BaseAgent {
   }
 }
 
-function buildRevisionProtocol(mode: ReviseMode, language: "zh" | "en"): string {
+export function buildRevisionProtocol(mode: ReviseMode, language: "zh" | "en"): string {
   const modes: Record<ReviseMode, { readonly en: string; readonly zh: string }> = {
     polish: { en: "Edit wording only; keep facts, events, characters, and causality.", zh: "只改文字表面，保持事实、事件、人物和因果。" },
     rewrite: { en: "Rewrite the affected passages; rewrite the whole chapter only when the instruction spans it.", zh: "重写受影响段落；只有要求跨越整章时才重写整章。" },
     rework: { en: "Scenes and conflict may be restructured within the supplied authority.", zh: "可在输入权威范围内重构场景与冲突。" },
-    "anti-detect": { en: "Change wording only while preserving story facts and causality.", zh: "只调整文字表面，保持剧情事实和因果。" },
+    "anti-detect": {
+      en: "Revise the cited passages so they carry a particular person's attention, speech, and choice. Keep the facts, events, and causality. Replace a synopsis with the moment it skipped and a speech that only delivers information with the risk of saying it. Do not swap synonyms or delete ordinary transitions.",
+      zh: "修订被指出的段落，让它们带上特定人物的注意力、说话方式和选择。保持事实、事件和因果。把梗概改回被跳过的那一刻，把只负责传递信息的对话改成说这句话要承担的风险。不要靠替换同义词或删掉普通过渡来假装人写的。",
+    },
     "spot-fix": { en: "Select only the source line ranges needed for the local request, then replace those ranges while preserving surrounding text.", zh: "先选择局部请求涉及的原文行范围，再替换这些范围，保留范围外正文。" },
   };
   return language === "en"

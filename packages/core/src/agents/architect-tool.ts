@@ -6,12 +6,12 @@ const PlannedVolume = Type.Object({
     firstChapter: Type.Integer({minimum:1}),
     lastChapter: Type.Integer({minimum:1}),
     heading: Type.Optional(Type.String({minLength:1,pattern:"\\S"})),
-    direction: Type.String({minLength:1,pattern:"\\S",description:"A brief, readable plan for the selected chapter or span."}),
+    direction: Type.String({minLength:1,pattern:"\\S",description:"What changes across this chapter or span: the pressure, what it costs, and what is different at the end. Do not list titles only, and do not give adjacent spans the same emotional job."}),
   }, {additionalProperties:false}), {minItems:1}),
 }, {additionalProperties:false});
 
 export const FoundationOutlineToolSchema = Type.Object({
-  storyFrame: Type.String({minLength:1,pattern:"\\S",description:"Concise readable foundation: premise, central conflict, motives, constraints and causal resolution."}),
+  storyFrame: Type.String({minLength:1,pattern:"\\S",description:"Concise readable foundation: incompatible motives, the question or pleasure the book keeps delivering, constraints, and a causal end the later chapters can reach."}),
   volumes: Type.Array(PlannedVolume,{minItems:1,description:"All requested volumes in reading order. Cover the entire target span. Use one section per chapter for a requested chapter-by-chapter plan; broader consecutive spans are appropriate for a volume-level plan."}),
 }, {additionalProperties:false});
 
@@ -86,6 +86,6 @@ export const FoundationCastIndexToolSchema = Type.Object({
 export function foundationCastDocumentsToolSchema(roles:readonly {name:string}[]) {
   return Type.Object(Object.fromEntries(roles.map((role,index)=>[
     `role_${index+1}_content`,
-    Type.String({minLength:1,description:`Concise Markdown card for ${role.name}: present motive, knowledge, relationship pressure and limits relevant to the opening. Submit text directly.`}),
+    Type.String({minLength:1,description:`Concise Markdown card for ${role.name}: present motive, knowledge, relationship pressure, limits, and a speakable voice (how they talk, what they will not say, and one line they would actually say). Submit text directly.`}),
   ])),{additionalProperties:false});
 }
